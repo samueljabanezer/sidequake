@@ -25,17 +25,19 @@ bigger and fairer benchmark. The code here is written fresh.
 
 ## The parts
 
-| Part | Job | When |
+| Part | Job | File |
 |---|---|---|
-| App runner | Starts an API on a free port, waits until it is ready, stops it afterwards | 27-28 Dec |
-| Recorder | Sits between the client and the API, passes requests through and writes each one to a file with its answer | 27-28 Dec |
-| Replayer | Sends the recorded requests, in the same order, to the changed version | 27-28 Dec |
-| Comparer | Finds what differs in status, body and time | Basic version 27-28 Dec, full version 29-31 Dec |
-| Noise filter | Learns which fields change by themselves, such as timestamps | 29-31 Dec |
-| Bug file | Says which answers the fix is supposed to change | 29-31 Dec |
-| Dashboard | Shows the result in a browser | 1-2 Jan |
-| GitHub check | Runs on a pull request and fails if the change is unsafe | 1-2 Jan |
-| Benchmark | Measures how often the tool is right | 3-4 Jan |
+| App runner | Starts an API on a free port, waits until it is ready, stops it afterwards | `app_runner.py` |
+| Recorder | Sits between the client and the API, passes requests through and writes each one to a file with its answer | `recorder.py` |
+| Replayer | Sends the recorded requests, in the same order, to the changed version | `replayer.py` |
+| Comparer | Finds what differs in status, body and time | `compare.py` |
+| Noise filter | Learns which fields change by themselves, such as timestamps | `noise.py` |
+| ID map | Uses the new random IDs in later requests | `ids.py` |
+| Bug file | Says which answers the fix is supposed to change | `bug.py` |
+| Report | Gives each request a label and the run a verdict | `report.py` |
+| Dashboard | Shows saved reports in a browser | `dashboard.py` |
+| GitHub check | Runs on a pull request and fails if the change is unsafe | `action.yml` |
+| Benchmark | Measures how often the tool is right | `benchmark/` |
 
 ## The data flow
 
@@ -101,9 +103,9 @@ these.** Two things get more attention here:
    fixes for it. It measures wrong blocks as well as catches, against simpler checks. In the pages I
    read for these tools, I did not find a benchmark like that. That does not prove none exists.
 
-## How the benchmark will be made fair
+## How the benchmark was made fair
 
-About 30 fixes, some good and some bad, for a set of planted bugs. It would be easy to cheat by
+46 fixes, some good and some bad, for 9 planted bugs. It would be easy to cheat by
 accident here, because the same person makes the tool and the test. These are the rules:
 
 1. **Something else decides what is good or bad.** Each API gets a set of checks written from its
@@ -112,8 +114,9 @@ accident here, because the same person makes the tool and the test. These are th
    them.
 3. **Cases are committed before the tool is tuned.** About a third are kept aside and run only once,
    at the end. They are reported separately.
-4. **Not all fixes are written by hand.** Some come from a free AI model running on the laptop, and
-   whatever it produces is kept, good or bad.
+4. **Not all fixes are written by hand.** 18 come from Claude Haiku, which saw only the code and the bug
+   report. Whatever it wrote is kept, good or bad. The first plan was a free model on the laptop, but it
+   was no longer installed.
 5. **Good fixes must be hard to pass too.** Some change timestamps, IDs, field order or speed in
    harmless ways. A tool that blocks everything must score badly.
 6. **Some bad fixes should be missed.** Some break things the traffic does not touch. Every miss is
@@ -121,8 +124,8 @@ accident here, because the same person makes the tool and the test. These are th
 7. **It is compared with two simpler checks:** "the reported bug is gone", and "the bug is gone and
    the API's own small test suite passes". The second is closer to what teams really do.
 
-Results are given as counts, such as "13 of 15 bad fixes caught, 1 of 15 good fixes blocked" (made-up
-numbers), because percentages on 30 cases look more exact than they are.
+Results are given as counts, because percentages on 46 cases look more exact than they are. The results
+and their limits are in [benchmark/README.md](benchmark/README.md).
 
 ## Tech choices
 

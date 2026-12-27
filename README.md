@@ -4,12 +4,15 @@ A fix for one bug in a web API can quietly break something else. Sidequake recor
 answers today, sends the same requests to the changed version, and fails if any answer changed that
 was not supposed to.
 
-**Status: early.** The command-line tool works. The dashboard, the GitHub check and the benchmark are
-planned. See [DESIGN.md](DESIGN.md).
+![The dashboard shows a failed run: a coupon stopped working after a search fix](docs/dashboard.jpg)
+
+**In a [benchmark](benchmark/README.md) of 46 fixes for 9 planted bugs**, it caught 16 of 22 bad fixes and blocked
+none of the 24 good ones. The APIs' own small tests caught 3 of the 22. This needs a complete bug file: when the file named
+only the reported request, it wrongly blocked 16 of the 24 good fixes. All 6 misses were requests nobody had recorded.
 
 ## Try it
 
-You need Python 3.12 or newer. It has been tested only on Windows 11 with Python 3.14 so far. In PowerShell:
+You need Python 3.12 or newer. The tests run on GitHub with Linux (3.12 and 3.14) and Windows (3.14). In PowerShell:
 
 ```powershell
 python -m venv .venv
@@ -48,6 +51,31 @@ FAIL: do not merge this yet
 
 The search works now, but the coupon stopped working. Use `sample_api_good_fix` instead to see a pass.
 
+**3. See it in the browser.** Add `--report reports/bad-fix.json` to the replay command, then run:
+
+```powershell
+sidequake dashboard reports
+```
+
+## On GitHub
+
+[action.yml](action.yml) runs the same check on a pull request. It starts the version before and after the change, writes the
+result on the summary page of the check, and fails if the change is unsafe. This repo uses it for the sample API in
+[sidequake.yml](.github/workflows/sidequake.yml). The demo pull requests show a careless fix that fails and a
+careful one that passes. The main part:
+
+```yaml
+- uses: ./old
+  with:
+    old-app: python old/sample_api/app.py {port}
+    new-app: python new/sample_api/app.py {port}
+    traffic: old/sample_api/traffic.json
+    bug: new/sidequake-bug.json
+```
+
+The tool and the traffic come from the version before the change, so a pull request cannot quietly change them.
+The bug file comes from the pull request, so a reviewer should read it.
+
 ## How it decides
 
 - **Harmless differences.** With `--old-app`, the old version is replayed twice as well. Fields that
@@ -78,7 +106,8 @@ The search works now, but the coupon stopped working. Use `sample_api_good_fix` 
   noisy fields are printed so that you can check them. If a plain text or HTML page contains a time,
   the whole page counts as one noisy field.
 - A right fix can be blocked if it changes later answers too. For example, if an order that used to
-  fail now works, a later list of orders gets longer. Those requests must be added to the bug file.
+  fail now works, a later list of orders gets longer. Those requests must be added to the bug file. In the
+  benchmark this was the most common problem.
 - The API must start with the same data each time.
 - Short number IDs, below 1000, are not swapped, because they could be a price or a quantity.
 - Response headers are recorded but not compared.
@@ -92,4 +121,6 @@ pytest
 ## Where the idea came from
 
 "AI War Room", a project I built alone in a 24-hour hackathon at VIT Chennai in December 2026. This
-code is written fresh. Record and replay is not a new idea: [DESIGN.md](DESIGN.md) lists similar tools.
+code is written fresh. Record and replay is not a new idea: [DESIGN.md](DESIGN.md) lists similar tools and what is different here.
+
+I built it with Claude Code, which wrote most of the code.
