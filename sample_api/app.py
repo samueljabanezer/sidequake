@@ -30,7 +30,7 @@ def create_app():
 
     @app.get("/menu")
     def menu():
-        wanted = clean(request.args.get("search"))
+        wanted = clean(request.args.get("search")).lower()
         return jsonify([item for item in MENU if wanted in item["name"]])
 
     @app.post("/orders")
