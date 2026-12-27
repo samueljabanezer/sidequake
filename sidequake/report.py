@@ -26,7 +26,7 @@ def build_report(results, noise, bug=None):
             label = "BROKEN" if bug else "CHANGED"
         else:
             label = "SAME"
-        items.append({"label": label, "request": result["request"], "old": result["old"],
+        items.append({"number": number + 1, "label": label, "request": result["request"], "old": result["old"],
                       "new": result["new"], "differences": [list(d) for d in differences]})
 
     bad = any(item["label"] in PROBLEMS for item in items)
@@ -75,7 +75,7 @@ def as_text(report):
     for item in report["items"]:
         if item["label"] == "SAME":
             continue
-        lines.append(f"{item['label']}  {item['request']['method']} {item['request']['path']}")
+        lines.append(f"{item['label']}  #{item['number']} {item['request']['method']} {item['request']['path']}")
         if item["request"]["body"]:
             lines.append(f"  sent: {shorten(item['request']['body'])}")
         for where, old, new in item["differences"]:
@@ -101,7 +101,7 @@ def as_markdown(report):
     if any(item["differences"] for item in report["items"]):
         lines += ["| Result | Request | Field | Before (or right answer) | Now |", "|---|---|---|---|---|"]
         for item in report["items"]:
-            request = cell(f"{item['request']['method']} {item['request']['path']}")
+            request = cell(f"#{item['number']} {item['request']['method']} {item['request']['path']}")
             for where, old, new in item["differences"]:
                 lines.append(f"| {item['label']} | {request} | {cell(where)} | {cell(old)} | {cell(new)} |")
         lines.append("")

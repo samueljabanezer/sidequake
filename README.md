@@ -30,19 +30,19 @@ sidequake replay recordings/canteen.jsonl --old-app "python sample_api/app.py {p
 ```
 
 ```
-FIXED  GET /menu?search=Dosa
+FIXED  #3 GET /menu?search=Dosa
 
-BROKEN  POST /orders
+BROKEN  #6 POST /orders
   sent: {"item_id": 3, "quantity": 4, "coupon": "SAVE10"}
   body.discount_percent: 10 -> 0
   body.total: 108.0 -> 120.0
 
-BROKEN  GET /orders/d8fe6be7-5735-4fdc-90f1-34f20c00d45a
+BROKEN  #7 GET /orders/d8fe6be7-5735-4fdc-90f1-34f20c00d45a
   body.discount_percent: 10 -> 0
   body.total: 108.0 -> 120.0
 
 Fields that change by themselves: body.created_at, body.id
-10 requests replayed, 3 changed, 7 the same
+10 requests replayed: 1 fixed, 2 broken, 7 same
 FAIL: do not merge this yet
 ```
 

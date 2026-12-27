@@ -7,7 +7,8 @@
   ]
 }
 
-Add "json" to match only requests with that body. Write "<any>" for a value that cannot be known in
+Add "json" to match only requests with that body. If the path contains a random ID, write
+{"number": 6, "answer": ...} instead: the results show the number of each request as #6. Write "<any>" for a value that cannot be known in
 advance, such as a new ID. Everything else in the answer must match exactly.
 """
 import json
@@ -26,6 +27,18 @@ def read_json(body):
         return None
 
 
+def find_requests(entry, exchanges):
+    """Return the positions of the recorded requests that a bug file entry means."""
+    if "number" in entry:
+        return [entry["number"] - 1] if 1 <= entry["number"] <= len(exchanges) else []
+    return [
+        number for number, exchange in enumerate(exchanges)
+        if exchange["request"]["method"] == entry["method"]
+        and exchange["request"]["path"] == entry["path"]
+        and ("json" not in entry or read_json(exchange["request"]["body"]) == entry["json"])
+    ]
+
+
 def load_bug(path, exchanges):
     """Read a bug file. Returns {"title": ..., "answers": {request number: the right answer}}."""
     try:
@@ -34,18 +47,14 @@ def load_bug(path, exchanges):
         right_answers = {}
         for entry in data["expect"]:
             entry["answer"]["status"], entry["answer"]["body"]  # both are required
-            matches = [
-                number for number, exchange in enumerate(exchanges)
-                if exchange["request"]["method"] == entry["method"]
-                and exchange["request"]["path"] == entry["path"]
-                and ("json" not in entry or read_json(exchange["request"]["body"]) == entry["json"])
-            ]
+            matches = find_requests(entry, exchanges)
             if not matches:
-                raise SidequakeError(f"{path}: {entry['method']} {entry['path']} is not in the recording, "
-                                     "so the fix cannot be checked. Record that request first.")
+                name = f"#{entry['number']}" if "number" in entry else f"{entry['method']} {entry['path']}"
+                raise SidequakeError(f"{path}: {name} is not in the recording, so the fix cannot be checked. "
+                                     "Record that request first.")
             for number in matches:
                 if number in right_answers:
-                    raise SidequakeError(f"{path}: two entries match the same {entry['method']} {entry['path']}")
+                    raise SidequakeError(f"{path}: two entries match request #{number + 1}")
                 right_answers[number] = entry["answer"]
     except (ValueError, KeyError, TypeError) as error:
         raise SidequakeError(f"{path} is not a valid bug file: {error!r}") from None

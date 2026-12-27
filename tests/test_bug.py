@@ -38,9 +38,13 @@ def test_matches_by_method_path_and_json(load):
     assert load({"method": "GET", "path": "/a", "answer": RIGHT}) == {0: RIGHT}
     assert load({"method": "POST", "path": "/b", "answer": RIGHT}) == {1: RIGHT, 2: RIGHT}
     assert load({"method": "POST", "path": "/b", "json": {"n": 2}, "answer": RIGHT}) == {2: RIGHT}
+    assert load({"number": 3, "answer": RIGHT}) == {2: RIGHT}
 
 
 @pytest.mark.parametrize("expect, message", [
+    ([{"number": 0, "answer": RIGHT}], "#0 is not in the recording"),
+    ([{"number": 4, "answer": RIGHT}], "#4 is not in the recording"),
+    ([{"number": "1", "answer": RIGHT}], "not a valid bug file"),
     ([], "nothing under"),
     ([{"method": "GET", "path": "/zzz", "answer": RIGHT}], "not in the recording"),
     ([{"method": "GET", "path": "/a", "answer": {"status": 200}}], "not a valid bug file"),

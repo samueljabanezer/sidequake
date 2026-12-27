@@ -54,7 +54,7 @@ def test_random_values_show_up_if_the_old_version_is_not_given(recording, capsys
 def test_bad_fix_fails_because_of_the_coupon(recording, capsys):
     assert cli.main(["replay", recording, "--app", BAD_FIX, "--old-app", WORKING, "--bug", BUG]) == cli.CHANGED
     output = capsys.readouterr().out
-    assert "\nFIXED  GET /menu?search=Dosa" in "\n" + output
+    assert "\nFIXED  #3 GET /menu?search=Dosa" in "\n" + output
     assert output.count("BROKEN") == 2
     assert "body.discount_percent: 10 -> 0" in output
     assert "body.total: 108.0 -> 120.0" in output
@@ -69,7 +69,7 @@ def test_good_fix_passes(recording, capsys):
 
 def test_no_fix_at_all_fails(recording, capsys):
     assert cli.main(["replay", recording, "--app", WORKING, "--old-app", WORKING, "--bug", BUG]) == cli.CHANGED
-    assert "NOT FIXED  GET /menu?search=Dosa" in capsys.readouterr().out
+    assert "NOT FIXED  #3 GET /menu?search=Dosa" in capsys.readouterr().out
 
 
 def test_fix_that_is_right_but_slow_fails(recording, tmp_path, capsys):
@@ -82,7 +82,7 @@ def test_fix_that_is_right_but_slow_fails(recording, tmp_path, capsys):
     slow = start_command(script)
     assert cli.main(["replay", recording, "--app", slow, "--old-app", WORKING, "--bug", BUG]) == cli.CHANGED
     output = capsys.readouterr().out
-    assert "NOT FIXED  GET /menu?search=Dosa\n  time: " in output
+    assert "NOT FIXED  #3 GET /menu?search=Dosa\n  time: " in output
     assert output.count("BROKEN") == 2  # the other two searches
 
 

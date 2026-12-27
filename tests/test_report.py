@@ -38,7 +38,7 @@ def test_labels_and_verdict(results, bug, labels, verdict):
 def test_markdown_table_is_not_broken_by_the_api_answer():
     report = build_report([result("/a", 0, 0, [("body.x", "a|b", "c`d\ne")])], [{}])
     [row] = [line for line in as_markdown(report).splitlines() if "body.x" in line]
-    assert row == "| CHANGED | `GET /a` | `body.x` | `a\\|b` | `c'd e` |"
+    assert row == "| CHANGED | `#1 GET /a` | `body.x` | `a\\|b` | `c'd e` |"
 
 
 @pytest.fixture
@@ -62,7 +62,7 @@ def test_dashboard_lists_only_reports(dashboard):
 
 def test_dashboard_shows_a_run_and_never_runs_code_from_an_answer(dashboard):
     page = dashboard.get("/run/first").text
-    assert "GET /a" in page and "body.t" in page
+    assert "#1 GET /a" in page and "body.t" in page
     assert "<script>alert(1)" not in page and "&lt;script&gt;alert(1)" in page
 
 

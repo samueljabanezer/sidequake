@@ -38,7 +38,7 @@ pre { margin: 0; padding: 12px; background: var(--page); border-radius: 6px; whi
 <details class="card" data-label="{{ item.label }}" {% if item.label in ["NOT FIXED", "BROKEN", "CHANGED"] %}open{% endif %}>
   <summary>
     <span class="label {{ item.label | replace(' ', '-') }}">{{ item.label | capitalize }}</span>
-    <code>{{ item.request.method }} {{ item.request.path }}</code>
+    <code>#{{ item.number }} {{ item.request.method }} {{ item.request.path }}</code>
   </summary>
   <div class="inside">
     {% if item.request.body %}<p>Sent: <code>{{ item.request.body if item.request.body is string else "(binary data)" }}</code></p>{% endif %}

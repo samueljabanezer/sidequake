@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # The tests need the planted bug, so they do not run on a pull request that only fixes it.
+    paths-ignore: ["sample_api/app.py", "sidequake-bug.json"]
 permissions:
   contents: read
 jobs:
