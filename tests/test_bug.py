@@ -27,7 +27,7 @@ def load(tmp_path):
     def load(*expect):
         path = tmp_path / "bug.json"
         path.write_text(json.dumps({"expect": expect}))
-        return load_bug(path, EXCHANGES)
+        return load_bug(path, EXCHANGES)["answers"]
     return load
 
 

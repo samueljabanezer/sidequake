@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ report.verdict }}: {{ name }}{% endblock %}
+{% block style %}
+.top { margin-bottom: 20px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.filters button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
+                  border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+details { margin-bottom: 8px; }
+summary { padding: 12px 14px; cursor: pointer; display: flex; gap: 14px; align-items: baseline; }
+summary .label { flex: 0 0 104px; }
+summary code { flex: 1; }
+.inside { border-top: 1px solid var(--line); padding: 14px; }
+.inside p { margin: 0 0 12px; }
+.differences { margin-bottom: 16px; }
+.differences td:last-child { background: var(--mark); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.pair h2 { font-size: 14px; margin: 0 0 6px; color: var(--soft); }
+pre { margin: 0; padding: 12px; background: var(--page); border-radius: 6px; white-space: pre-wrap; max-height: 420px; overflow-y: auto; }
+{% endblock %}
+{% block content %}
+<div class="top">
+  <a class="soft" href="{{ url_for('runs') }}">All runs</a>
+  <h1><span class="{{ report.verdict }}">{{ verdict_text(report) }}</span></h1>
+  <div>{% if report.title %}Reported bug: {{ report.title }}{% else %}No bug file was given, so every change is listed.{% endif %}</div>
+  <div class="soft">{{ name }}, {{ report.created[:16] | replace("T", " ") }} UTC.
+  {% if report.noise %}Fields that change by themselves: <code>{{ report.noise | join(", ") }}</code>{% endif %}</div>
+</div>
+
+<div class="filters" role="group" aria-label="Show requests">
+  <button data-show="" aria-pressed="true">All {{ report["items"] | length }}</button>
+  {% for label in ["NOT FIXED", "BROKEN", "CHANGED", "FIXED", "SAME"] if count(report, label) %}
+  <button data-show="{{ label }}" aria-pressed="false">{{ label | capitalize }} {{ count(report, label) }}</button>
+  {% endfor %}
+</div>
+
+{% for item in report["items"] %}
+<details class="card" data-label="{{ item.label }}" {% if item.label in ["NOT FIXED", "BROKEN", "CHANGED"] %}open{% endif %}>
+  <summary>
+    <span class="label {{ item.label | replace(' ', '-') }}">{{ item.label | capitalize }}</span>
+    <code>{{ item.request.method }} {{ item.request.path }}</code>
+  </summary>
+  <div class="inside">
+    {% if item.request.body %}<p>Sent: <code>{{ item.request.body if item.request.body is string else "(binary data)" }}</code></p>{% endif %}
+    {% if item.differences %}
+    <div class="wide">
+    <table class="differences">
+      <tr><th>Field</th><th>{{ "Right answer" if item.label == "NOT FIXED" else "Before" }}</th><th>Now</th></tr>
+      {% for where, old, new in item.differences %}
+      <tr><td><code>{{ where }}</code></td>
+          <td><code>{{ old if old is string else old | tojson }}</code></td>
+          <td><code>{{ new if new is string else new | tojson }}</code></td></tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% endif %}
+    <div class="pair">
+      <div><h2>Before: status {{ item.old.status }}, {{ item.old.ms }} ms</h2><pre>{{ item.old | pretty }}</pre></div>
+      <div><h2>Now: {% if item.new %}status {{ item.new.status }}, {{ item.new.ms }} ms{% else %}no answer{% endif %}</h2><pre>{{ item.new | pretty }}</pre></div>
+    </div>
+  </div>
+</details>
+{% endfor %}
+
+<script>
+const buttons = document.querySelectorAll(".filters button");
+buttons.forEach(button => button.addEventListener("click", () => {
+  buttons.forEach(other => other.setAttribute("aria-pressed", other === button));
+  document.querySelectorAll("details").forEach(row => {
+    row.hidden = button.dataset.show !== "" && row.dataset.label !== button.dataset.show;
+  });
+}));
+</script>
+{% endblock %}

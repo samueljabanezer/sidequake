@@ -1,19 +1,19 @@
-"""The command line: `sidequake record` and `sidequake replay`."""
+"""The command line: `sidequake record`, `sidequake replay` and `sidequake dashboard`."""
 import argparse
-import json
-import re
 import sys
 import time
 from pathlib import Path
 
 from sidequake.app_runner import running_app
-from sidequake.bug import check_answer, load_bug
+from sidequake.bug import load_bug
 from sidequake.compare import find_slow
+from sidequake.dashboard import create_dashboard
 from sidequake.errors import SidequakeError
 from sidequake.exchange import load_recording
 from sidequake.noise import learn_noise
 from sidequake.recorder import load_traffic, running_recorder, send_traffic
 from sidequake.replayer import replay
+from sidequake.report import as_markdown, as_text, build_report, save_report
 
 # Exit codes, so that a script or GitHub can tell what happened.
 SAME, CHANGED, COULD_NOT_RUN = 0, 1, 2
@@ -57,7 +57,7 @@ def run_replay(command, exchanges, ignore, noise=None):
 
 def replay_command(args):
     exchanges = load_recording(args.recording)
-    right_answers = load_bug(args.bug, exchanges) if args.bug else {}
+    bug = load_bug(args.bug, exchanges) if args.bug else None
 
     old_runs = []
     if args.old_app:
@@ -75,45 +75,26 @@ def replay_command(args):
         for number in slow.keys() & again.keys():
             results[number]["differences"].append(slow[number])
 
-    failed = False
-    for number, result in enumerate(results):
-        if number in right_answers and result["new"] is not None:
-            wrong = check_answer(right_answers[number], result["new"])
-            wrong += [d for d in result["differences"] if d[0] == "time"]
-            print_result("NOT FIXED" if wrong else "FIXED", result["request"], wrong, "should be {}, but is {}")
-            failed = failed or bool(wrong)
-        elif result["differences"]:
-            label = "BROKEN" if args.bug else "CHANGED"
-            print_result(label, result["request"], result["differences"], "{} -> {}")
-            failed = True
-
-    if args.old_app:
-        fields = sorted({re.sub(r"\[\d+\]", "[]", where) for request in noise for where in request})
-        print(f"Fields that change by themselves: {', '.join(fields) or 'none'}")
-    changed = sum(bool(result["differences"]) for result in results)
-    print(f"{len(results)} requests replayed, {changed} changed, {len(results) - changed} the same")
-    if args.bug:
-        print("FAIL: do not merge this yet" if failed else "PASS: the bug is fixed and no other recorded answer changed")
-    return CHANGED if failed else SAME
+    report = build_report(results, noise, bug)
+    print(as_text(report))
+    if args.report:
+        save_report(report, args.report)
+    if args.markdown:
+        # "a" adds to the end, because GitHub shares one summary file between steps.
+        with open(args.markdown, "a", encoding="utf-8") as file:
+            file.write(as_markdown(report))
+    return SAME if report["verdict"] in ("PASS", "SAME") else CHANGED
 
 
-def print_result(label, request, differences, template):
-    print(f"{label}  {request['method']} {request['path']}")
-    if request["body"]:
-        print(f"  sent: {shorten(request['body'])}")
-    for where, old, new in differences:
-        print(f"  {where}: {template.format(shorten(old), shorten(new))}")
-    print()
-
-
-def shorten(value, limit=120):
-    text = value if isinstance(value, str) else json.dumps(value)
-    return text if len(text) <= limit else text[: limit - 3] + "..."
+def dashboard_command(args):
+    print(f"Dashboard: http://127.0.0.1:{args.port} (press Ctrl+C to stop)", flush=True)
+    create_dashboard(Path(args.folder).resolve()).run(port=args.port)
+    return SAME
 
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="sidequake", description=__doc__)
-    commands = parser.add_subparsers(required=True, metavar="record|replay")
+    commands = parser.add_subparsers(required=True, metavar="record|replay|dashboard")
     app_help = 'command that starts the API, with {port} where the port goes: "python app.py {port}"'
 
     record = commands.add_parser("record", help="save requests and answers from the working version")
@@ -131,7 +112,14 @@ def build_parser():
     replay_.add_argument("--bug", help="JSON file with the answers the fix is supposed to change")
     replay_.add_argument("--ignore", action="append", default=[], metavar="FIELD",
                          help="JSON field to skip, such as created_at; can be used many times")
+    replay_.add_argument("--report", help="save the result as JSON, for the dashboard")
+    replay_.add_argument("--markdown", help="add the result to this Markdown file, for GitHub")
     replay_.set_defaults(run=replay_command)
+
+    dashboard = commands.add_parser("dashboard", help="show saved reports in the browser")
+    dashboard.add_argument("folder", help="folder with files made by `replay --report`")
+    dashboard.add_argument("--port", type=int, default=8000)
+    dashboard.set_defaults(run=dashboard_command)
     return parser
 
 

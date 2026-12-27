@@ -43,7 +43,7 @@ def test_same_version_has_no_differences(recording, capsys):
     assert cli.main(["replay", recording, "--app", WORKING, "--old-app", WORKING]) == cli.SAME
     output = capsys.readouterr().out
     assert "Fields that change by themselves: body.created_at, body.id" in output
-    assert "10 requests replayed, 0 changed, 10 the same" in output
+    assert "10 requests replayed: 10 same" in output
 
 
 def test_random_values_show_up_if_the_old_version_is_not_given(recording, capsys):
@@ -92,7 +92,7 @@ def test_api_that_dies_during_replay_is_reported_as_changed(recording, tmp_path,
         "import os, sys\nfrom flask import Flask\napp = Flask(__name__)\n"
         "app.before_request(lambda: os._exit(1))\napp.run(port=int(sys.argv[1]))\n")
     assert cli.main(["replay", recording, "--app", start_command(script)]) == cli.CHANGED
-    assert "10 requests replayed, 10 changed" in capsys.readouterr().out
+    assert "10 requests replayed: 10 changed" in capsys.readouterr().out
 
 
 def test_api_that_cannot_start_shows_its_own_error(recording, tmp_path, capsys):

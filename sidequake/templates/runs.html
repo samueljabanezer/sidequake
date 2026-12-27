@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sidequake runs</h1>
+<p class="soft">Reports in <code>{{ folder }}</code>, newest first. Reload the page after a new run.</p>
+{% if reports %}
+<div class="card wide">
+<table>
+  <tr><th>Result</th><th>Run</th><th>Reported bug</th><th class="number">Broken</th><th class="number">Requests</th><th>When (UTC)</th></tr>
+  {% for name, report in reports.items() %}
+  <tr>
+    <td class="label {{ report.verdict }}">{{ {"PASS": "✓", "SAME": "✓"}.get(report.verdict, "✕") }} {{ report.verdict }}</td>
+    <td><a href="{{ url_for('run', name=name) }}">{{ name }}</a></td>
+    <td>{{ report.title or "No bug file" }}</td>
+    <td class="number">{{ count(report, "BROKEN") + count(report, "CHANGED") }}</td>
+    <td class="number">{{ report["items"] | length }}</td>
+    <td class="number" style="text-align:left">{{ report.created[:16] | replace("T", " ") }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<p>No reports yet. Add <code>--report {{ folder }}/my-run.json</code> to a <code>sidequake replay</code> command.</p>
+{% endif %}
+{% endblock %}

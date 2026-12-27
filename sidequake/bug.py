@@ -27,12 +27,12 @@ def read_json(body):
 
 
 def load_bug(path, exchanges):
-    """Read a bug file. Returns {request number: the right answer}."""
+    """Read a bug file. Returns {"title": ..., "answers": {request number: the right answer}}."""
     try:
         with open(path, encoding="utf-8") as file:
-            entries = json.load(file)["expect"]
+            data = json.load(file)
         right_answers = {}
-        for entry in entries:
+        for entry in data["expect"]:
             entry["answer"]["status"], entry["answer"]["body"]  # both are required
             matches = [
                 number for number, exchange in enumerate(exchanges)
@@ -51,7 +51,7 @@ def load_bug(path, exchanges):
         raise SidequakeError(f"{path} is not a valid bug file: {error!r}") from None
     if not right_answers:
         raise SidequakeError(f"{path} has nothing under \"expect\"")
-    return right_answers
+    return {"title": str(data.get("title", "")), "answers": right_answers}
 
 
 def fill_any(right, actual):
