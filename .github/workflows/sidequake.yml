@@ -1,0 +1,30 @@
+# Checks every pull request that changes the sample API.
+name: Sidequake
+on:
+  pull_request:
+    paths: ["sample_api/**", "sidequake-bug.json"]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the version before the pull request
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: old
+      - name: Get the version with the pull request
+        uses: actions/checkout@v7
+        with:
+          path: new
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      # The tool and the traffic come from "old", so that the pull request cannot change them.
+      - uses: ./old
+        with:
+          old-app: python old/sample_api/app.py {port}
+          new-app: python new/sample_api/app.py {port}
+          traffic: old/sample_api/traffic.json
+          bug: new/sidequake-bug.json

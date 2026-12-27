@@ -1,0 +1,42 @@
+name: Sidequake
+description: Replays recorded API requests on a changed version and fails if a change is unsafe
+inputs:
+  old-app:
+    description: Command that starts the version before the change, with {port}
+    required: true
+  new-app:
+    description: Command that starts the changed version, with {port}
+    required: true
+  traffic:
+    description: JSON file of requests to send
+    required: true
+  bug:
+    description: JSON file with the answers the fix should change. Skipped if the file does not exist.
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install Sidequake
+      shell: bash
+      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Record the old version and replay on the new one
+      shell: bash
+      # Inputs go in as variables, not straight into the script, so they cannot run extra commands.
+      env:
+        OLD_APP: ${{ inputs.old-app }}
+        NEW_APP: ${{ inputs.new-app }}
+        TRAFFIC: ${{ inputs.traffic }}
+        BUG: ${{ inputs.bug }}
+      run: |
+        sidequake record --app "$OLD_APP" --traffic "$TRAFFIC" --out "$RUNNER_TEMP/recording.jsonl"
+        extra=()
+        if [ -f "$BUG" ]; then extra=(--bug "$BUG"); fi
+        sidequake replay "$RUNNER_TEMP/recording.jsonl" --old-app "$OLD_APP" --app "$NEW_APP" "${extra[@]}" \
+          --report "$RUNNER_TEMP/sidequake-report.json" --markdown "$GITHUB_STEP_SUMMARY"
+    - name: Keep the report
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: sidequake-report
+        path: ${{ runner.temp }}/sidequake-report.json
+        if-no-files-found: ignore
