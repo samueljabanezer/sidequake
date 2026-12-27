@@ -49,3 +49,9 @@ def test_spacing_in_json_does_not_count_as_a_change():
 
 def test_json_replaced_by_an_html_error_page_is_a_change():
     assert compare_responses(answer('{"a":1}'), answer("<h1>Oops</h1>")) == [("body", '{"a":1}', "<h1>Oops</h1>")]
+
+
+def test_changed_content_type_is_reported():
+    old = {**answer("hi"), "headers": [["Content-Type", "application/json"]]}
+    new = {**answer("hi"), "headers": [["Content-Type", "text/html"]]}
+    assert compare_responses(old, new) == [("content-type", "application/json", "text/html")]
