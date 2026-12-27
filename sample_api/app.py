@@ -20,7 +20,7 @@ COUPONS = {"SAVE10": 10, "FRESHER20": 20}  # code -> percent off
 
 def clean(text):
     """Tidy text typed by a user. Used for both the menu search and coupon codes."""
-    return (text or "").strip()
+    return (text or "").strip().lower()
 
 
 def create_app():

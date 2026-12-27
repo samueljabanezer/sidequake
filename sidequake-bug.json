@@ -1,0 +1,16 @@
+{
+  "title": "Searching the menu for Dosa finds nothing",
+  "expect": [
+    {
+      "method": "GET",
+      "path": "/menu?search=Dosa",
+      "answer": {
+        "status": 200,
+        "body": [
+          {"id": 1, "name": "masala dosa", "price": 60},
+          {"id": 2, "name": "plain dosa", "price": 45}
+        ]
+      }
+    }
+  ]
+}
