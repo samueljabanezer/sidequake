@@ -123,4 +123,4 @@ pytest
 "AI War Room", a project I built alone in a 24-hour hackathon at VIT Chennai in December 2026. This
 code is written fresh. Record and replay is not a new idea: [DESIGN.md](DESIGN.md) lists similar tools and what is different here.
 
-I built it with Claude Code, which wrote most of the code.
+The idea and the hackathon version are mine. I built this version together with Claude Code, an AI coding tool.
