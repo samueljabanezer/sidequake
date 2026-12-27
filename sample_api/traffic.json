@@ -1,0 +1,12 @@
+[
+  {"method": "GET", "path": "/menu"},
+  {"method": "GET", "path": "/menu?search=dosa"},
+  {"method": "GET", "path": "/menu?search=Dosa"},
+  {"method": "GET", "path": "/menu?search=pizza"},
+  {"method": "POST", "path": "/orders", "json": {"item_id": 1, "quantity": 2}},
+  {"method": "POST", "path": "/orders", "json": {"item_id": 3, "quantity": 4, "coupon": "SAVE10"}},
+  {"method": "GET", "path": "/orders/2"},
+  {"method": "POST", "path": "/orders", "json": {"item_id": 99}},
+  {"method": "POST", "path": "/orders", "json": {"item_id": 4, "quantity": 0}},
+  {"method": "GET", "path": "/orders/50"}
+]
