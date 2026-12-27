@@ -5,6 +5,11 @@ from sidequake.exchange import unpack_body
 
 MISSING = "(missing)"
 
+# An answer is slow if it takes over 3 times as long as before AND at least 200 ms longer. The second
+# rule is needed because 2 ms -> 7 ms is only the computer being busy.
+SLOW_TIMES = 3
+SLOW_EXTRA_MS = 200
+
 
 def compare_responses(old, new, ignore=()):
     """Return a list of (where, old value, new value). An empty list means nothing changed."""
@@ -52,3 +57,16 @@ def compare_json(old, new, where, ignore=()):
     if old == new and isinstance(old, bool) == isinstance(new, bool):
         return []
     return [(where, old, new)]
+
+
+def find_slow(exchanges, old_runs, results):
+    """Compare each time with the slowest one seen for the old version. Returns {number: difference}."""
+    slow = {}
+    for number, result in enumerate(results):
+        if result["new"] is None:
+            continue
+        old_ms = max([exchanges[number]["response"]["ms"], *(run[number]["new"]["ms"] for run in old_runs)])
+        new_ms = result["new"]["ms"]
+        if new_ms > old_ms * SLOW_TIMES and new_ms > old_ms + SLOW_EXTRA_MS:
+            slow[number] = ("time", f"{old_ms:.0f} ms", f"{new_ms:.0f} ms")
+    return slow
