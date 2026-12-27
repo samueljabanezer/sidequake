@@ -40,12 +40,21 @@ class RecorderServer(ThreadingHTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def read_body(self):
+        if self.headers.get("Transfer-Encoding", "").lower() != "chunked":
+            return self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        # A chunked body comes in pieces. Each piece has its size, in hexadecimal, on the line
+        # before it. A piece of size 0 marks the end.
+        body = b""
+        while size := int(self.rfile.readline().split(b";")[0], 16):
+            body += self.rfile.read(size)
+            self.rfile.readline()  # the empty line after each piece
+        while self.rfile.readline().strip():
+            pass  # skip any extra headers after the last piece
+        return body
+
     def handle_request(self):
-        if "Transfer-Encoding" in self.headers:
-            self.send_error(411, "The recorder needs a Content-Length header")
-            self.server.failures.append(f"{self.command} {self.path}: chunked request body")
-            return
-        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        body = self.read_body()
         request = {
             "method": self.command,
             "path": self.path,
@@ -80,7 +89,7 @@ def running_recorder(api_url, file, port=0):
         server = RecorderServer(port, api_url, file)
     except OSError as error:
         raise SidequakeError(f"could not use port {port}: {error}") from None
-    thread = threading.Thread(target=server.serve_forever)
+    thread = threading.Thread(target=server.serve_forever, args=(0.05,))  # check for shutdown every 0.05 s
     thread.start()
     try:
         yield server

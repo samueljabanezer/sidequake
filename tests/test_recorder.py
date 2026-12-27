@@ -1,5 +1,4 @@
 """Checks that the recorder passes answers through unchanged and writes them down correctly."""
-import http.client
 import io
 import json
 import threading
@@ -113,16 +112,12 @@ def test_api_that_is_down_gives_502_and_is_not_recorded():
     assert file.getvalue() == ""
 
 
-def test_chunked_request_is_refused_and_not_recorded_wrongly(api_url):
-    file = io.StringIO()
-    with running_recorder(api_url, file) as recorder:
-        connection = http.client.HTTPConnection("127.0.0.1", recorder.server_port, timeout=10)
-        connection.request("POST", "/echo", body=iter([b"a", b"b"]), encode_chunked=True,
-                           headers={"Transfer-Encoding": "chunked"})
-        assert connection.getresponse().status == 411
-        connection.close()
-    assert len(recorder.failures) == 1
-    assert file.getvalue() == ""
+def test_body_sent_in_chunks_is_put_back_together(recording):
+    send, saved = recording
+    pieces = iter([b"first ", b"x" * 5000, b" last"])  # requests sends an iterator in chunks
+    expected = "first " + "x" * 5000 + " last"
+    assert send("POST", "/echo", data=pieces).json()["body"] == expected
+    assert saved()[0]["request"]["body"] == expected
 
 
 @pytest.mark.parametrize("text", ["not json", "{}", "[]", '[{"path": "/x"}]', '["x"]'])
