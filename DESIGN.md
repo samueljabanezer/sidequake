@@ -30,7 +30,7 @@ bigger and fairer benchmark. The code here is written fresh.
 | App runner | Starts an API on a free port, waits until it is ready, stops it afterwards | `app_runner.py` |
 | Recorder | Sits between the client and the API, passes requests through and writes each one to a file with its answer | `recorder.py` |
 | Replayer | Sends the recorded requests, in the same order, to the changed version | `replayer.py` |
-| Comparer | Finds what differs in status, body and time | `compare.py` |
+| Comparer | Finds what differs in status, content type, body and time | `compare.py` |
 | Noise filter | Learns which fields change by themselves, such as timestamps | `noise.py` |
 | ID map | Uses the new random IDs in later requests | `ids.py` |
 | Bug file | Says which answers the fix is supposed to change | `bug.py` |

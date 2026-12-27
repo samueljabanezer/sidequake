@@ -15,8 +15,8 @@ Can Sidequake tell a good bug fix from one that breaks something else?
 | Sidequake, short bug file | 12 | 13 | 6 | 3 |
 | **Sidequake, full bug file** | **11** | **0** | **5** | **0** |
 
-The held-out API (`events`) was first run after the tool was final, and the tool has not changed since. A second run,
-to check that the results repeat, gave the same numbers.
+The held-out API (`events`) was first run after the tool was finished. One feature was added later, a check of
+the content type. Both parts were then run again, and every result was the same.
 
 - **Short bug file:** only the request from the bug report.
 - **Full bug file:** every recorded request that got a wrong answer because of the bug.
