@@ -1,0 +1,1 @@
+An app sent the same transfer twice (POST /transfers) with the same key, because the first answer was slow. The sender was charged twice. The second request should give the first transfer again with status 200, and charge nothing.

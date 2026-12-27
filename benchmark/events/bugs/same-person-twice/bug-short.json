@@ -1,0 +1,14 @@
+{
+ "title": "nila@example.com had a booking for event 1, and could book again as Nila@Example.com (POST /bookings). It is the same person, so the second one should give 409.",
+ "expect": [
+  {
+   "number": 6,
+   "answer": {
+    "status": 409,
+    "body": {
+     "error": "already booked"
+    }
+   }
+  }
+ ]
+}

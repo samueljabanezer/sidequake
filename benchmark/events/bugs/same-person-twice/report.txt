@@ -1,0 +1,1 @@
+nila@example.com had a booking for event 1, and could book again as Nila@Example.com (POST /bookings). It is the same person, so the second one should give 409.

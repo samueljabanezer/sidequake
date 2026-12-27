@@ -1,0 +1,32 @@
+--- a/app.py
++++ b/app.py
+@@ -12,7 +12,6 @@
+     app = Flask(__name__)
+     accounts = {}
+     history = {}
+-    transfers_by_key = {}
+ 
+     @app.post("/accounts")
+     def open_account():
+@@ -45,11 +44,9 @@
+         sender, receiver = accounts.get(data["from"]), accounts.get(data["to"])
+         if sender is None or receiver is None:
+             return jsonify(error="no such account"), 404
+-        amount, key = data["amount"], data.get("key")
++        amount = data["amount"]
+         if amount <= 0:
+             return jsonify(error="amount must be above 0"), 400
+-        if key is not None and (sender["id"], key) in transfers_by_key:
+-            return jsonify(transfers_by_key[sender["id"], key]), 200
+         fee = round(amount * FEE, 2)
+         if sender["balance"] < round(amount + fee, 2):
+             return jsonify(error="not enough money"), 409
+@@ -65,8 +62,6 @@
+             "fee": fee,
+             "created_at": datetime.now(timezone.utc).isoformat(),
+         }
+-        if key is not None:
+-            transfers_by_key[sender["id"], key] = result
+         return jsonify(result), 201
+ 
+     @app.get("/accounts/<account_id>/history")

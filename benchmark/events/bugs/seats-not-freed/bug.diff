@@ -1,0 +1,10 @@
+--- a/app.py
++++ b/app.py
+@@ -58,7 +58,6 @@
+         if booking["status"] == "cancelled":
+             return jsonify(error="already cancelled"), 409
+         booking["status"] = "cancelled"
+-        events[booking["event_id"]]["free"] += booking["seats"]
+         return jsonify(booking)
+ 
+     @app.get("/bookings")

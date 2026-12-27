@@ -1,0 +1,1 @@
+POST /transfers with amount 99.99 gave a fee of 0.9999. Money has 2 decimals, so the fee should be 1.0.

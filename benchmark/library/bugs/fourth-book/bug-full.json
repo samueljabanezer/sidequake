@@ -1,0 +1,87 @@
+{
+ "title": "A member who already had 3 books could borrow a fourth one with POST /loans. The limit is 3, so this should give 403.",
+ "expect": [
+  {
+   "number": 10,
+   "answer": {
+    "status": 403,
+    "body": {
+     "error": "too many books"
+    }
+   }
+  },
+  {
+   "number": 11,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "author": "R. K. Narayan",
+      "free": 1,
+      "id": 1,
+      "title": "The Guide"
+     },
+     {
+      "author": "R. K. Narayan",
+      "free": 0,
+      "id": 2,
+      "title": "Malgudi Days"
+     },
+     {
+      "author": "Khushwant Singh",
+      "free": 2,
+      "id": 3,
+      "title": "Train to Pakistan"
+     },
+     {
+      "author": null,
+      "free": 2,
+      "id": 4,
+      "title": "Panchatantra"
+     },
+     {
+      "author": "A. P. J. Abdul Kalam",
+      "free": 5,
+      "id": 5,
+      "title": "Wings of Fire"
+     }
+    ]
+   }
+  },
+  {
+   "number": 17,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "book_id": 1,
+      "created_at": "<any>",
+      "due": "2026-11-16",
+      "fine": 0,
+      "id": "<any>",
+      "member": "asha",
+      "returned": "2026-11-16"
+     },
+     {
+      "book_id": 2,
+      "created_at": "<any>",
+      "due": "2026-11-16",
+      "fine": 15,
+      "id": "<any>",
+      "member": "asha",
+      "returned": "2026-11-19"
+     },
+     {
+      "book_id": 3,
+      "created_at": "<any>",
+      "due": "2026-11-18",
+      "fine": 0,
+      "id": "<any>",
+      "member": "asha",
+      "returned": null
+     }
+    ]
+   }
+  }
+ ]
+}

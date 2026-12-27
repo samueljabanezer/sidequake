@@ -1,0 +1,1 @@
+GET /events/2/attendees still lists a person whose booking was cancelled. Only confirmed bookings should be listed.

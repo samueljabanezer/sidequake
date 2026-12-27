@@ -1,0 +1,17 @@
+{
+ "title": "GET /events/2/attendees still lists a person whose booking was cancelled. Only confirmed bookings should be listed.",
+ "expect": [
+  {
+   "number": 14,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "email": "Arun@example.com",
+      "seats": 1
+     }
+    ]
+   }
+  }
+ ]
+}

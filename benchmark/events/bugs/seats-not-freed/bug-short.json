@@ -1,0 +1,31 @@
+{
+ "title": "After a booking was cancelled with DELETE /bookings/<code>, GET /events still shows its seats as taken. They should be free again.",
+ "expect": [
+  {
+   "number": 13,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "free": 29,
+      "id": 1,
+      "name": "Robotics workshop",
+      "seats": 30
+     },
+     {
+      "free": 5,
+      "id": 2,
+      "name": "Music night",
+      "seats": 6
+     },
+     {
+      "free": 2,
+      "id": 3,
+      "name": "Chess final",
+      "seats": 2
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "title": "A member returned a book on the due date (POST /loans/<id>/return) and was charged a fine of 5. There should be no fine.",
+ "expect": [
+  {
+   "number": 12,
+   "answer": {
+    "status": 200,
+    "body": {
+     "book_id": 1,
+     "created_at": "<any>",
+     "due": "2026-11-16",
+     "fine": 0,
+     "id": "<any>",
+     "member": "asha",
+     "returned": "2026-11-16"
+    }
+   }
+  }
+ ]
+}

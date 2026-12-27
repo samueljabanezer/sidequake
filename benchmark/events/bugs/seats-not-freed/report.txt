@@ -1,0 +1,1 @@
+After a booking was cancelled with DELETE /bookings/<code>, GET /events still shows its seats as taken. They should be free again.

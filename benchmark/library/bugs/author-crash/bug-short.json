@@ -1,0 +1,25 @@
+{
+ "title": "GET /books?author=narayan gives a 500 error. It should list the two books by R. K. Narayan.",
+ "expect": [
+  {
+   "number": 2,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "author": "R. K. Narayan",
+      "free": 2,
+      "id": 1,
+      "title": "The Guide"
+     },
+     {
+      "author": "R. K. Narayan",
+      "free": 1,
+      "id": 2,
+      "title": "Malgudi Days"
+     }
+    ]
+   }
+  }
+ ]
+}

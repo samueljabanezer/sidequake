@@ -1,0 +1,1 @@
+A member who already had 3 books could borrow a fourth one with POST /loans. The limit is 3, so this should give 403.

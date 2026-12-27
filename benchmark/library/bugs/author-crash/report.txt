@@ -1,0 +1,1 @@
+GET /books?author=narayan gives a 500 error. It should list the two books by R. K. Narayan.

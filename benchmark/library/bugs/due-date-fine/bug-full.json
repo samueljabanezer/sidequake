@@ -1,0 +1,79 @@
+{
+ "title": "A member returned a book on the due date (POST /loans/<id>/return) and was charged a fine of 5. There should be no fine.",
+ "expect": [
+  {
+   "number": 12,
+   "answer": {
+    "status": 200,
+    "body": {
+     "book_id": 1,
+     "created_at": "<any>",
+     "due": "2026-11-16",
+     "fine": 0,
+     "id": "<any>",
+     "member": "asha",
+     "returned": "2026-11-16"
+    }
+   }
+  },
+  {
+   "number": 13,
+   "answer": {
+    "status": 200,
+    "body": {
+     "book_id": 2,
+     "created_at": "<any>",
+     "due": "2026-11-16",
+     "fine": 15,
+     "id": "<any>",
+     "member": "asha",
+     "returned": "2026-11-19"
+    }
+   }
+  },
+  {
+   "number": 17,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "book_id": 1,
+      "created_at": "<any>",
+      "due": "2026-11-16",
+      "fine": 0,
+      "id": "<any>",
+      "member": "asha",
+      "returned": "2026-11-16"
+     },
+     {
+      "book_id": 2,
+      "created_at": "<any>",
+      "due": "2026-11-16",
+      "fine": 15,
+      "id": "<any>",
+      "member": "asha",
+      "returned": "2026-11-19"
+     },
+     {
+      "book_id": 3,
+      "created_at": "<any>",
+      "due": "2026-11-18",
+      "fine": 0,
+      "id": "<any>",
+      "member": "asha",
+      "returned": null
+     }
+    ]
+   }
+  },
+  {
+   "number": 18,
+   "answer": {
+    "status": 200,
+    "body": {
+     "total": 15
+    }
+   }
+  }
+ ]
+}

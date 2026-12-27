@@ -1,0 +1,19 @@
+{
+ "title": "POST /transfers with amount 99.99 gave a fee of 0.9999. Money has 2 decimals, so the fee should be 1.0.",
+ "expect": [
+  {
+   "number": 9,
+   "answer": {
+    "status": 201,
+    "body": {
+     "amount": 99.99,
+     "created_at": "<any>",
+     "fee": 1.0,
+     "from": "<any>",
+     "id": "<any>",
+     "to": "<any>"
+    }
+   }
+  }
+ ]
+}

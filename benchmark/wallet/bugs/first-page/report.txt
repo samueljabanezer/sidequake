@@ -1,0 +1,1 @@
+GET /accounts/<id>/history does not show my newest changes. It should start with the 3 newest.

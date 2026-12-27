@@ -1,0 +1,19 @@
+{
+ "title": "An app sent the same transfer twice (POST /transfers) with the same key, because the first answer was slow. The sender was charged twice. The second request should give the first transfer again with status 200, and charge nothing.",
+ "expect": [
+  {
+   "number": 12,
+   "answer": {
+    "status": 200,
+    "body": {
+     "amount": 50,
+     "created_at": "<any>",
+     "fee": 0.5,
+     "from": "<any>",
+     "id": "<any>",
+     "to": "<any>"
+    }
+   }
+  }
+ ]
+}

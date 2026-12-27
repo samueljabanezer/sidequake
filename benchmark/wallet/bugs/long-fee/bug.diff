@@ -1,0 +1,11 @@
+--- a/app.py
++++ b/app.py
+@@ -50,7 +50,7 @@
+             return jsonify(error="amount must be above 0"), 400
+         if key is not None and (sender["id"], key) in transfers_by_key:
+             return jsonify(transfers_by_key[sender["id"], key]), 200
+-        fee = round(amount * FEE, 2)
++        fee = amount * FEE
+         if sender["balance"] < round(amount + fee, 2):
+             return jsonify(error="not enough money"), 409
+         sender["balance"] = round(sender["balance"] - amount - fee, 2)

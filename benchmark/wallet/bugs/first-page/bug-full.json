@@ -1,0 +1,61 @@
+{
+ "title": "GET /accounts/<id>/history does not show my newest changes. It should start with the 3 newest.",
+ "expect": [
+  {
+   "number": 17,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "amount": 50,
+      "kind": "sent"
+     },
+     {
+      "amount": 50,
+      "kind": "sent"
+     },
+     {
+      "amount": 99.99,
+      "kind": "sent"
+     }
+    ]
+   }
+  },
+  {
+   "number": 18,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "amount": 50,
+      "kind": "sent"
+     },
+     {
+      "amount": 50,
+      "kind": "sent"
+     },
+     {
+      "amount": 99.99,
+      "kind": "sent"
+     }
+    ]
+   }
+  },
+  {
+   "number": 19,
+   "answer": {
+    "status": 200,
+    "body": [
+     {
+      "amount": 200,
+      "kind": "sent"
+     },
+     {
+      "amount": 1000,
+      "kind": "deposit"
+     }
+    ]
+   }
+  }
+ ]
+}
