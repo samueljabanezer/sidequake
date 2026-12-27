@@ -1,0 +1,11 @@
+--- a/app.py
++++ b/app.py
+@@ -15,7 +15,7 @@
+         {"id": 1, "title": "The Guide", "author": "R. K. Narayan", "free": 2},
+         {"id": 2, "title": "Malgudi Days", "author": "R. K. Narayan", "free": 1},
+         {"id": 3, "title": "Train to Pakistan", "author": "Khushwant Singh", "free": 3},
+-        {"id": 4, "title": "Panchatantra", "author": None, "free": 2},
++        {"id": 4, "title": "Panchatantra", "author": "Unknown", "free": 2},
+         {"id": 5, "title": "Wings of Fire", "author": "A. P. J. Abdul Kalam", "free": 5},
+     ]
+     loans = {}

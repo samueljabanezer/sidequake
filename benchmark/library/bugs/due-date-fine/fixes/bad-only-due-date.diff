@@ -1,0 +1,11 @@
+--- a/app.py
++++ b/app.py
+@@ -66,6 +66,8 @@
+             return jsonify(error="already returned"), 409
+         returned = date.fromisoformat(request.get_json()["date"])
+         days_late = (returned - date.fromisoformat(loan["due"])).days + 1
++        if returned.isoformat() == loan["due"]:
++            days_late = 0
+         loan["returned"] = returned.isoformat()
+         loan["fine"] = max(0, days_late) * FINE_PER_DAY
+         find_book(loan["book_id"])["free"] += 1

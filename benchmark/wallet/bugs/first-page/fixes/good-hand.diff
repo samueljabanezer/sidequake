@@ -1,0 +1,11 @@
+--- a/app.py
++++ b/app.py
+@@ -75,7 +75,7 @@
+             return jsonify(error="no such account"), 404
+         page = request.args.get("page", 1, type=int)
+         newest_first = history[account_id][::-1]
+-        start = page * PAGE_SIZE
++        start = PAGE_SIZE * (page - 1)
+         return jsonify(newest_first[start:start + PAGE_SIZE])
+ 
+     return app

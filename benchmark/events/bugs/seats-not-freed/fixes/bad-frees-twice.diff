@@ -1,0 +1,10 @@
+--- a/app.py
++++ b/app.py
+@@ -55,6 +55,7 @@
+         booking = bookings.get(code)
+         if booking is None:
+             return jsonify(error="no such booking"), 404
++        events[booking["event_id"]]["free"] += booking["seats"]
+         if booking["status"] == "cancelled":
+             return jsonify(error="already cancelled"), 409
+         booking["status"] = "cancelled"

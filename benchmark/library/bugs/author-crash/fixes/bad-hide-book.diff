@@ -1,0 +1,14 @@
+--- a/app.py
++++ b/app.py
+@@ -29,9 +29,8 @@
+     @app.get("/books")
+     def list_books():
+         author = request.args.get("author", "").lower()
+-        if not author:
+-            return jsonify(books)
+-        return jsonify([book for book in books if author in book["author"].lower()])
++        known = [book for book in books if book["author"]]
++        return jsonify([book for book in known if author in book["author"].lower()])
+ 
+     @app.post("/loans")
+     def borrow():

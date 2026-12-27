@@ -1,0 +1,11 @@
+--- a/app.py
++++ b/app.py
+@@ -70,7 +70,7 @@
+     def attendees(event_id):
+         if event_id not in events:
+             return jsonify(error="no such event"), 404
+-        people = sorted([b for b in bookings.values() if b["event_id"] == event_id], key=lambda b: b["email"].lower())
++        people = sorted([b for b in bookings.values() if b["event_id"] == event_id and b["status"] != "cancelled"], key=lambda b: b["email"].lower())
+         return jsonify([{"email": b["email"], "seats": b["seats"]} for b in people])
+ 
+     return app

@@ -1,0 +1,11 @@
+--- a/app.py
++++ b/app.py
+@@ -34,7 +34,7 @@
+         seats = data["seats"]
+         if seats < 1 or seats > 4:
+             return jsonify(error="book 1 to 4 seats"), 400
+-        if any(b["email"] == data["email"].strip() for b in confirmed(event["id"])):
++        if any(b["email"].lower() == data["email"].lower() for b in confirmed(event["id"])):
+             return jsonify(error="already booked"), 409
+         if event["free"] < seats:
+             return jsonify(error="not enough seats"), 409

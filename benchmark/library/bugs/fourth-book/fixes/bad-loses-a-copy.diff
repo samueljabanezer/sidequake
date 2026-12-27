@@ -1,0 +1,16 @@
+--- a/app.py
++++ b/app.py
+@@ -40,11 +40,11 @@
+         if book is None:
+             return jsonify(error="no such book"), 404
+         open_loans = [loan for loan in loans_of(data["member"]) if loan["returned"] is None]
+-        if len(open_loans) > MAX_LOANS:
+-            return jsonify(error="too many books"), 403
+         if book["free"] < 1:
+             return jsonify(error="no copies left"), 409
+         book["free"] -= 1
++        if len(open_loans) >= MAX_LOANS:
++            return jsonify(error="too many books"), 403
+         loan = {
+             "id": str(uuid.uuid4()),
+             "member": data["member"],

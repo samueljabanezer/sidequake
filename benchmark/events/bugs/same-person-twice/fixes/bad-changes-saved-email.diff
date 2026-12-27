@@ -1,0 +1,20 @@
+--- a/app.py
++++ b/app.py
+@@ -34,7 +34,7 @@
+         seats = data["seats"]
+         if seats < 1 or seats > 4:
+             return jsonify(error="book 1 to 4 seats"), 400
+-        if any(b["email"] == data["email"].strip() for b in confirmed(event["id"])):
++        if any(b["email"] == data["email"].strip().lower() for b in confirmed(event["id"])):
+             return jsonify(error="already booked"), 409
+         if event["free"] < seats:
+             return jsonify(error="not enough seats"), 409
+@@ -42,7 +42,7 @@
+         booking = {
+             "code": f"BK-{random.randrange(10**6, 10**7)}",
+             "event_id": event["id"],
+-            "email": data["email"].strip(),
++            "email": data["email"].strip().lower(),
+             "seats": seats,
+             "status": "confirmed",
+             "booked_at": datetime.now(timezone.utc).isoformat(),

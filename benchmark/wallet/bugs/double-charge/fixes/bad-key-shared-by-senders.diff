@@ -1,0 +1,29 @@
+--- a/app.py
++++ b/app.py
+@@ -12,6 +12,7 @@
+     app = Flask(__name__)
+     accounts = {}
+     history = {}
++    done = {}
+ 
+     @app.post("/accounts")
+     def open_account():
+@@ -47,6 +48,9 @@
+         amount = data["amount"]
+         if amount <= 0:
+             return jsonify(error="amount must be above 0"), 400
++        key = data.get("key")
++        if key in done:
++            return jsonify(done[key])
+         fee = round(amount * FEE, 2)
+         if sender["balance"] < round(amount + fee, 2):
+             return jsonify(error="not enough money"), 409
+@@ -62,6 +66,8 @@
+             "fee": fee,
+             "created_at": datetime.now(timezone.utc).isoformat(),
+         }
++        if key:
++            done[key] = result
+         return jsonify(result), 201
+ 
+     @app.get("/accounts/<account_id>/history")

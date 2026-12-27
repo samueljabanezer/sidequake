@@ -1,0 +1,11 @@
+--- a/app.py
++++ b/app.py
+@@ -73,7 +73,7 @@
+     def get_history(account_id):
+         if account_id not in accounts:
+             return jsonify(error="no such account"), 404
+-        page = request.args.get("page", 1, type=int)
++        page = request.args.get("page", 0, type=int)
+         newest_first = history[account_id][::-1]
+         start = page * PAGE_SIZE
+         return jsonify(newest_first[start:start + PAGE_SIZE])
