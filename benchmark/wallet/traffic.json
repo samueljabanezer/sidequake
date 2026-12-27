@@ -1,0 +1,22 @@
+[
+  {"method": "POST", "path": "/accounts", "json": {"owner": "meera"}, "save": {"meera": "id"}},
+  {"method": "POST", "path": "/accounts", "json": {"owner": "john"}, "save": {"john": "id"}},
+  {"method": "GET", "path": "/accounts/{meera}"},
+  {"method": "GET", "path": "/accounts/no-such-account"},
+  {"method": "POST", "path": "/accounts/{meera}/deposit", "json": {"amount": 1000}},
+  {"method": "POST", "path": "/accounts/{meera}/deposit", "json": {"amount": -5}},
+  {"method": "POST", "path": "/accounts/{john}/deposit", "json": {"amount": 50.5}},
+  {"method": "POST", "path": "/transfers", "json": {"from": "{meera}", "to": "{john}", "amount": 200}},
+  {"method": "POST", "path": "/transfers", "json": {"from": "{meera}", "to": "{john}", "amount": 99.99}},
+  {"method": "GET", "path": "/accounts/{meera}"},
+  {"method": "POST", "path": "/transfers", "json": {"from": "{meera}", "to": "{john}", "amount": 50, "key": "order-1"}},
+  {"method": "POST", "path": "/transfers", "json": {"from": "{meera}", "to": "{john}", "amount": 50, "key": "order-1"}},
+  {"method": "POST", "path": "/transfers", "json": {"from": "{meera}", "to": "{john}", "amount": 50, "key": "order-2"}},
+  {"method": "POST", "path": "/transfers", "json": {"from": "{john}", "to": "{meera}", "amount": 5000}},
+  {"method": "GET", "path": "/accounts/{meera}"},
+  {"method": "GET", "path": "/accounts/{john}"},
+  {"method": "GET", "path": "/accounts/{meera}/history"},
+  {"method": "GET", "path": "/accounts/{meera}/history?page=1"},
+  {"method": "GET", "path": "/accounts/{meera}/history?page=2"},
+  {"method": "GET", "path": "/accounts/{john}/history?page=9"}
+]

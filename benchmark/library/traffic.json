@@ -1,0 +1,22 @@
+[
+  {"method": "GET", "path": "/books"},
+  {"method": "GET", "path": "/books?author=narayan"},
+  {"method": "GET", "path": "/books?author=Kalam"},
+  {"method": "GET", "path": "/books?author=nobody"},
+  {"method": "POST", "path": "/loans", "json": {"member": "asha", "book_id": 1, "date": "2026-11-02"}, "save": {"a1": "id"}},
+  {"method": "POST", "path": "/loans", "json": {"member": "asha", "book_id": 2, "date": "2026-11-02"}, "save": {"a2": "id"}},
+  {"method": "POST", "path": "/loans", "json": {"member": "ravi", "book_id": 2, "date": "2026-11-03"}},
+  {"method": "POST", "path": "/loans", "json": {"member": "ravi", "book_id": 99, "date": "2026-11-03"}},
+  {"method": "POST", "path": "/loans", "json": {"member": "asha", "book_id": 3, "date": "2026-11-04"}},
+  {"method": "POST", "path": "/loans", "json": {"member": "asha", "book_id": 5, "date": "2026-11-05"}},
+  {"method": "GET", "path": "/books"},
+  {"method": "POST", "path": "/loans/{a1}/return", "json": {"date": "2026-11-16"}},
+  {"method": "POST", "path": "/loans/{a2}/return", "json": {"date": "2026-11-19"}},
+  {"method": "POST", "path": "/loans/{a2}/return", "json": {"date": "2026-11-20"}},
+  {"method": "POST", "path": "/loans", "json": {"member": "ravi", "book_id": 2, "date": "2026-11-20"}, "save": {"r1": "id"}},
+  {"method": "POST", "path": "/loans/{r1}/return", "json": {"date": "2026-11-25"}},
+  {"method": "GET", "path": "/members/asha/loans"},
+  {"method": "GET", "path": "/members/asha/fines"},
+  {"method": "GET", "path": "/members/ravi/fines"},
+  {"method": "POST", "path": "/loans/no-such-loan/return", "json": {"date": "2026-11-25"}}
+]

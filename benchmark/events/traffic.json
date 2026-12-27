@@ -1,0 +1,21 @@
+[
+  {"method": "GET", "path": "/events"},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 2, "email": "nila@example.com", "seats": 2}, "save": {"nila": "code"}},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 2, "email": "Arun@example.com", "seats": 1}},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 2, "email": "nila@example.com", "seats": 1}},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 1, "email": "nila@example.com", "seats": 1}},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 1, "email": "Nila@Example.com", "seats": 1}},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 2, "email": "tara@example.com", "seats": 4}},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 1, "email": "tara@example.com", "seats": 9}},
+  {"method": "POST", "path": "/bookings", "json": {"event_id": 8, "email": "tara@example.com", "seats": 1}},
+  {"method": "GET", "path": "/events/2/attendees"},
+  {"method": "GET", "path": "/events"},
+  {"method": "DELETE", "path": "/bookings/{nila}"},
+  {"method": "GET", "path": "/events"},
+  {"method": "GET", "path": "/events/2/attendees"},
+  {"method": "GET", "path": "/events/1/attendees"},
+  {"method": "GET", "path": "/bookings?email=nila@example.com"},
+  {"method": "GET", "path": "/bookings?email=ARUN@example.com"},
+  {"method": "DELETE", "path": "/bookings/no-such-code"},
+  {"method": "GET", "path": "/events/8/attendees"}
+]
