@@ -1,0 +1,54 @@
+--- a/app.py
++++ b/app.py
+@@ -12,6 +12,8 @@
+     app = Flask(__name__)
+     accounts = {}
+     history = {}
++    transfers_by_key = {}
++    deposits_by_key = {}
+ 
+     @app.post("/accounts")
+     def open_account():
+@@ -28,6 +30,11 @@
+ 
+     @app.post("/accounts/<account_id>/deposit")
+     def deposit(account_id):
++        idempotency_key = request.headers.get('Idempotency-Key')
++        
++        if idempotency_key and idempotency_key in deposits_by_key:
++            return jsonify(deposits_by_key[idempotency_key]), 200
++        
+         if account_id not in accounts:
+             return jsonify(error="no such account"), 404
+         amount = request.get_json()["amount"]
+@@ -36,10 +43,19 @@
+         account = accounts[account_id]
+         account["balance"] = round(account["balance"] + amount, 2)
+         history[account_id].append({"kind": "deposit", "amount": amount})
++        
++        if idempotency_key:
++            deposits_by_key[idempotency_key] = account.copy()
++        
+         return jsonify(account)
+ 
+     @app.post("/transfers")
+     def transfer():
++        idempotency_key = request.headers.get('Idempotency-Key')
++        
++        if idempotency_key and idempotency_key in transfers_by_key:
++            return jsonify(transfers_by_key[idempotency_key]), 200
++        
+         data = request.get_json()
+         sender, receiver = accounts.get(data["from"]), accounts.get(data["to"])
+         if sender is None or receiver is None:
+@@ -62,6 +78,10 @@
+             "fee": fee,
+             "created_at": datetime.now(timezone.utc).isoformat(),
+         }
++        
++        if idempotency_key:
++            transfers_by_key[idempotency_key] = result
++        
+         return jsonify(result), 201
+ 
+     @app.get("/accounts/<account_id>/history")

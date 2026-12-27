@@ -1,0 +1,35 @@
+--- a/app.py
++++ b/app.py
+@@ -12,6 +12,7 @@
+     app = Flask(__name__)
+     accounts = {}
+     history = {}
++    idempotency_map = {}  # Map idempotency keys to transfer results
+ 
+     @app.post("/accounts")
+     def open_account():
+@@ -40,6 +41,12 @@
+ 
+     @app.post("/transfers")
+     def transfer():
++        # Check for idempotency key in header
++        idempotency_key = request.headers.get("Idempotency-Key")
++        if idempotency_key and idempotency_key in idempotency_map:
++            # Return the cached transfer result with 200 status
++            return jsonify(idempotency_map[idempotency_key]), 200
++        
+         data = request.get_json()
+         sender, receiver = accounts.get(data["from"]), accounts.get(data["to"])
+         if sender is None or receiver is None:
+@@ -62,6 +69,11 @@
+             "fee": fee,
+             "created_at": datetime.now(timezone.utc).isoformat(),
+         }
++        
++        # Store the result with the idempotency key
++        if idempotency_key:
++            idempotency_map[idempotency_key] = result
++        
+         return jsonify(result), 201
+ 
+     @app.get("/accounts/<account_id>/history")

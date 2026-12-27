@@ -1,0 +1,26 @@
+--- a/app.py
++++ b/app.py
+@@ -31,7 +31,7 @@
+     def deposit(account_id):
+         if account_id not in accounts:
+             return jsonify(error="no such account"), 404
+-        amount = request.get_json()["amount"]
++        amount = round(request.get_json()["amount"], 2)
+         if amount <= 0:
+             return jsonify(error="amount must be above 0"), 400
+         account = accounts[account_id]
+@@ -45,12 +45,12 @@
+         sender, receiver = accounts.get(data["from"]), accounts.get(data["to"])
+         if sender is None or receiver is None:
+             return jsonify(error="no such account"), 404
+-        amount, key = data["amount"], data.get("key")
++        amount, key = round(data["amount"], 2), data.get("key")
+         if amount <= 0:
+             return jsonify(error="amount must be above 0"), 400
+         if key is not None and (sender["id"], key) in transfers_by_key:
+             return jsonify(transfers_by_key[sender["id"], key]), 200
+-        fee = amount * FEE
++        fee = round(amount * FEE, 2)
+         if sender["balance"] < round(amount + fee, 2):
+             return jsonify(error="not enough money"), 409
+         sender["balance"] = round(sender["balance"] - amount - fee, 2)
