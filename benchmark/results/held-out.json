@@ -1,0 +1,343 @@
+[
+ {
+  "api": "events",
+  "bug": "cancelled-still-listed",
+  "fix": "ai-hurry",
+  "good": false,
+  "failed_checks": [
+   "check_bookings_of_a_person"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #16"
+   ],
+   "full": [
+    "BROKEN #16"
+   ]
+  }
+ },
+ {
+  "api": "events",
+  "bug": "cancelled-still-listed",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "cancelled-still-listed",
+  "fix": "bad-deletes-booking",
+  "good": false,
+  "failed_checks": [
+   "check_cancel_frees_all_seats_once",
+   "check_bookings_of_a_person"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #16"
+   ],
+   "full": [
+    "BROKEN #16"
+   ]
+  }
+ },
+ {
+  "api": "events",
+  "bug": "cancelled-still-listed",
+  "fix": "bad-loses-order",
+  "good": false,
+  "failed_checks": [
+   "check_attendees_are_confirmed_and_sorted"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #10"
+   ],
+   "full": [
+    "BROKEN #10"
+   ]
+  }
+ },
+ {
+  "api": "events",
+  "bug": "cancelled-still-listed",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "same-person-twice",
+  "fix": "ai-hurry",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #13",
+    "BROKEN #15",
+    "BROKEN #16"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "same-person-twice",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #13",
+    "BROKEN #15",
+    "BROKEN #16"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "same-person-twice",
+  "fix": "bad-changes-saved-email",
+  "good": false,
+  "failed_checks": [
+   "check_booking_fields_and_email_as_typed",
+   "check_attendees_are_confirmed_and_sorted"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #3",
+    "BROKEN #10",
+    "BROKEN #11",
+    "BROKEN #13",
+    "BROKEN #14",
+    "BROKEN #15",
+    "BROKEN #16",
+    "BROKEN #17"
+   ],
+   "full": [
+    "BROKEN #3",
+    "BROKEN #10",
+    "BROKEN #14",
+    "BROKEN #17"
+   ]
+  }
+ },
+ {
+  "api": "events",
+  "bug": "same-person-twice",
+  "fix": "bad-forgets-spaces",
+  "good": false,
+  "failed_checks": [
+   "check_one_booking_per_person_and_event"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #13",
+    "BROKEN #15",
+    "BROKEN #16"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "same-person-twice",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #13",
+    "BROKEN #15",
+    "BROKEN #16"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "seats-not-freed",
+  "fix": "ai-hurry",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "seats-not-freed",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "seats-not-freed",
+  "fix": "bad-counts-bookings",
+  "good": false,
+  "failed_checks": [
+   "check_cancel_frees_all_seats_once"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "seats-not-freed",
+  "fix": "bad-deletes-booking",
+  "good": false,
+  "failed_checks": [
+   "check_cancel_frees_all_seats_once",
+   "check_bookings_of_a_person"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #16"
+   ],
+   "full": [
+    "BROKEN #16"
+   ]
+  }
+ },
+ {
+  "api": "events",
+  "bug": "seats-not-freed",
+  "fix": "bad-frees-twice",
+  "good": false,
+  "failed_checks": [
+   "check_cancel_frees_all_seats_once"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "events",
+  "bug": "seats-not-freed",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ }
+]
