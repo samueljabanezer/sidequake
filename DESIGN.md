@@ -62,13 +62,15 @@ with a small bug file: which requests were wrong, and what the right answer look
 requests must now be right. All other requests must stay the same.
 
 **2. Some fields change every time.** Timestamps and random IDs differ even if the code did not
-change. The plan is to replay the *old* version as well, and see which fields differ from the
+change. So the *old* version is replayed twice as well, to see which fields differ from the
 recording. Those fields are noise. Diffy, Keploy and echoproof use the same basic idea. The risk is
-hiding a real break inside a noisy field, so the type and shape of the field will still be checked.
+hiding a real break inside a noisy field, so the kind of value (date, number, text and so on) is still
+checked.
 
 **3. Later requests can depend on earlier answers.** If creating an order returns a random ID, the
-next request uses that ID, and it will not exist on replay. The plan is to remember "old ID became
-new ID" during replay and swap it in later requests. Replay is done in order, one request at a time,
+next request uses that ID, and it will not exist on replay. So the replayer remembers "old ID became
+new ID" and swaps it in later requests. It learns this only from noisy fields, so that an ID changed
+by a bad fix is still reported. Replay is done in order, one request at a time,
 for the same reason.
 
 ## What is out of scope
