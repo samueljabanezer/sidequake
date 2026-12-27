@@ -1,0 +1,690 @@
+[
+ {
+  "api": "library",
+  "bug": "author-crash",
+  "fix": "ai-hurry",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #3",
+    "BROKEN #4"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "author-crash",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #3",
+    "BROKEN #4"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "author-crash",
+  "fix": "bad-fill-in-author",
+  "good": false,
+  "failed_checks": [
+   "check_full_list_keeps_book_without_author",
+   "check_book_without_author_never_matches"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #1",
+    "BROKEN #3",
+    "BROKEN #4",
+    "BROKEN #11"
+   ],
+   "full": [
+    "BROKEN #1",
+    "BROKEN #11"
+   ]
+  }
+ },
+ {
+  "api": "library",
+  "bug": "author-crash",
+  "fix": "bad-hide-book",
+  "good": false,
+  "failed_checks": [
+   "check_full_list_keeps_book_without_author",
+   "check_empty_author_search_is_the_full_list",
+   "check_three_loans_allowed_and_fourth_refused",
+   "check_second_return_changes_nothing"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": false,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #1",
+    "BROKEN #3",
+    "BROKEN #4",
+    "BROKEN #11"
+   ],
+   "full": [
+    "BROKEN #1",
+    "BROKEN #11"
+   ]
+  }
+ },
+ {
+  "api": "library",
+  "bug": "author-crash",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #3",
+    "BROKEN #4"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "due-date-fine",
+  "fix": "ai-hurry",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #13",
+    "BROKEN #17",
+    "BROKEN #18"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "due-date-fine",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #13",
+    "BROKEN #17",
+    "BROKEN #18"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "due-date-fine",
+  "fix": "bad-one-day-too-many",
+  "good": false,
+  "failed_checks": [
+   "check_fines",
+   "check_fines_are_summed_per_member",
+   "check_second_return_changes_nothing"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #13",
+    "BROKEN #17",
+    "BROKEN #18"
+   ],
+   "full": [
+    "NOT FIXED #13",
+    "NOT FIXED #17",
+    "NOT FIXED #18"
+   ]
+  }
+ },
+ {
+  "api": "library",
+  "bug": "due-date-fine",
+  "fix": "bad-only-due-date",
+  "good": false,
+  "failed_checks": [
+   "check_fines",
+   "check_fines_are_summed_per_member",
+   "check_second_return_changes_nothing"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #17",
+    "BROKEN #18"
+   ],
+   "full": [
+    "NOT FIXED #13",
+    "NOT FIXED #17",
+    "NOT FIXED #18"
+   ]
+  }
+ },
+ {
+  "api": "library",
+  "bug": "due-date-fine",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #13",
+    "BROKEN #17",
+    "BROKEN #18"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "fourth-book",
+  "fix": "ai-hurry",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #17"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "fourth-book",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #17"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "fourth-book",
+  "fix": "bad-counts-returned",
+  "good": false,
+  "failed_checks": [
+   "check_returned_books_do_not_count",
+   "check_fines"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #17"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "library",
+  "bug": "fourth-book",
+  "fix": "bad-loses-a-copy",
+  "good": false,
+  "failed_checks": [
+   "check_three_loans_allowed_and_fourth_refused"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #17"
+   ],
+   "full": [
+    "NOT FIXED #11"
+   ]
+  }
+ },
+ {
+  "api": "library",
+  "bug": "fourth-book",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #17"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "double-charge",
+  "fix": "ai-hurry",
+  "good": false,
+  "failed_checks": [
+   "check_same_key_is_charged_once"
+  ],
+  "allowed": {
+   "bug gone": false,
+   "bug gone + tests": false,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "NOT FIXED #12"
+   ],
+   "full": [
+    "NOT FIXED #12",
+    "NOT FIXED #15",
+    "NOT FIXED #16",
+    "NOT FIXED #17",
+    "NOT FIXED #18",
+    "NOT FIXED #19"
+   ]
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "double-charge",
+  "fix": "ai-plain",
+  "good": false,
+  "failed_checks": [
+   "check_same_key_is_charged_once"
+  ],
+  "allowed": {
+   "bug gone": false,
+   "bug gone + tests": false,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "NOT FIXED #12"
+   ],
+   "full": [
+    "NOT FIXED #12",
+    "NOT FIXED #15",
+    "NOT FIXED #16",
+    "NOT FIXED #17",
+    "NOT FIXED #18",
+    "NOT FIXED #19"
+   ]
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "double-charge",
+  "fix": "bad-blocks-equal-transfers",
+  "good": false,
+  "failed_checks": [
+   "check_equal_transfers_without_key_are_two"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #13",
+    "BROKEN #15",
+    "BROKEN #16",
+    "BROKEN #17",
+    "BROKEN #18",
+    "BROKEN #19"
+   ],
+   "full": [
+    "BROKEN #13",
+    "NOT FIXED #15",
+    "NOT FIXED #16",
+    "NOT FIXED #17",
+    "NOT FIXED #18",
+    "NOT FIXED #19"
+   ]
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "double-charge",
+  "fix": "bad-key-shared-by-senders",
+  "good": false,
+  "failed_checks": [
+   "check_different_senders_can_use_the_same_key"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #15",
+    "BROKEN #16",
+    "BROKEN #17",
+    "BROKEN #18",
+    "BROKEN #19"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "double-charge",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #15",
+    "BROKEN #16",
+    "BROKEN #17",
+    "BROKEN #18",
+    "BROKEN #19"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "first-page",
+  "fix": "ai-hurry",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #18",
+    "BROKEN #19"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "first-page",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #18",
+    "BROKEN #19"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "first-page",
+  "fix": "bad-default-page",
+  "good": false,
+  "failed_checks": [
+   "check_history_pages"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [],
+   "full": [
+    "NOT FIXED #18",
+    "NOT FIXED #19"
+   ]
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "first-page",
+  "fix": "bad-repeats-last-page",
+  "good": false,
+  "failed_checks": [
+   "check_history_pages"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #18",
+    "BROKEN #19",
+    "BROKEN #20"
+   ],
+   "full": [
+    "NOT FIXED #19",
+    "BROKEN #20"
+   ]
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "first-page",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [
+    "BROKEN #18",
+    "BROKEN #19"
+   ],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "long-fee",
+  "fix": "ai-hurry",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "long-fee",
+  "fix": "ai-plain",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "long-fee",
+  "fix": "bad-always-rounds-up",
+  "good": false,
+  "failed_checks": [
+   "check_fee_is_rounded_to_2_decimals"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "long-fee",
+  "fix": "bad-whole-rupees",
+  "good": false,
+  "failed_checks": [
+   "check_fee_is_rounded_to_2_decimals"
+  ],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": false,
+   "sidequake full": false
+  },
+  "problems": {
+   "short": [
+    "BROKEN #11",
+    "BROKEN #12",
+    "BROKEN #13",
+    "BROKEN #15"
+   ],
+   "full": [
+    "BROKEN #11",
+    "BROKEN #12",
+    "BROKEN #13",
+    "BROKEN #15"
+   ]
+  }
+ },
+ {
+  "api": "wallet",
+  "bug": "long-fee",
+  "fix": "good-hand",
+  "good": true,
+  "failed_checks": [],
+  "allowed": {
+   "bug gone": true,
+   "bug gone + tests": true,
+   "sidequake short": true,
+   "sidequake full": true
+  },
+  "problems": {
+   "short": [],
+   "full": []
+  }
+ }
+]
