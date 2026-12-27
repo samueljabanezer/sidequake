@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).parent
-HELD_OUT = {"events"}  # run only once, after the tool was finished
+HELD_OUT = {"events"}  # kept aside until the tool was finished
 
 
 def all_bugs():

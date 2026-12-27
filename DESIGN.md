@@ -112,8 +112,8 @@ accident here, because the same person makes the tool and the test. These are th
    description of correct behaviour. Those checks label each fix. The tool never sees them.
 2. **Traffic is written before the fixes**, from the API description, so it cannot be shaped to catch
    them.
-3. **Cases are committed before the tool is tuned.** About a third are kept aside and run only once,
-   at the end. They are reported separately.
+3. **Cases are committed before the tool is tuned.** About a third are kept aside and not run
+   until the tool is final. They are reported separately.
 4. **Not all fixes are written by hand.** 18 come from Claude Haiku, which saw only the code and the bug
    report. Whatever it wrote is kept, good or bad. The first plan was a free model on the laptop, but it
    was no longer installed.
