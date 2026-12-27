@@ -100,7 +100,11 @@ def running_recorder(api_url, file, port=0):
 
 
 def load_traffic(path):
-    """Read a traffic file: a JSON list of {"method", "path"} with optional "json" and "headers"."""
+    """Read a traffic file: a JSON list of {"method", "path"} with optional "json", "headers", "save".
+
+    "save": {"order": "id"} keeps the "id" field of the answer, and later requests can use it by
+    writing {order} in their path or JSON.
+    """
     try:
         with open(path, encoding="utf-8") as file:
             traffic = json.load(file)
@@ -111,9 +115,26 @@ def load_traffic(path):
             if "json" in item:
                 headers["Content-Type"] = "application/json"
                 body = json.dumps(item["json"])
-            result.append({"method": item["method"], "path": item["path"], "headers": headers, "body": body})
+            result.append({"method": item["method"], "path": item["path"], "headers": headers, "body": body,
+                           "save": dict(item.get("save", {}))})
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         raise SidequakeError(f"{path} is not a valid traffic file: {error!r}") from None
     if not result:
         raise SidequakeError(f"{path} has no requests")
     return result
+
+
+def send_traffic(traffic, address):
+    """Send every request from a traffic file, filling in values saved from earlier answers."""
+    saved = {}
+    for item in traffic:
+        path, body = item["path"], item["body"]
+        for name, value in saved.items():
+            path = path.replace("{" + name + "}", value)
+            body = body.replace("{" + name + "}", value)
+        response = send(address, {**item, "path": path, "body": body})
+        for name, field in item["save"].items():
+            try:
+                saved[name] = str(json.loads(unpack_body(response["body"]))[field])
+            except (ValueError, KeyError, TypeError):
+                raise SidequakeError(f'{item["method"]} {path}: the answer has no "{field}" to save') from None

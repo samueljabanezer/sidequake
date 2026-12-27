@@ -1,4 +1,5 @@
 """Runs the real commands against the sample API, the way a user would."""
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,7 +19,9 @@ def start_command(script):
 
 
 WORKING = start_command(ROOT / "sample_api" / "app.py")
-CHANGED = start_command(ROOT / "sample_api_changed" / "app.py")
+BAD_FIX = start_command(ROOT / "sample_api_bad_fix" / "app.py")
+GOOD_FIX = start_command(ROOT / "sample_api_good_fix" / "app.py")
+BUG = str(ROOT / "sample_api" / "bug.json")
 TRAFFIC = str(ROOT / "sample_api" / "traffic.json")
 
 
@@ -30,27 +33,57 @@ def recording(tmp_path_factory):
 
 
 def test_recording_has_every_request_in_order(recording):
-    paths = [e["request"]["path"] for e in load_recording(recording)]
-    assert paths == [r["path"] for r in cli.load_traffic(TRAFFIC)]
+    exchanges = load_recording(recording)
+    order_id = json.loads(exchanges[5]["response"]["body"])["id"]
+    paths = [r["path"].replace("{order}", order_id) for r in cli.load_traffic(TRAFFIC)]
+    assert [e["request"]["path"] for e in exchanges] == paths
 
 
 def test_same_version_has_no_differences(recording, capsys):
-    assert cli.main(["replay", recording, "--app", WORKING, "--ignore", "created_at"]) == cli.SAME
-    assert "10 requests replayed, 0 changed, 10 the same" in capsys.readouterr().out
+    assert cli.main(["replay", recording, "--app", WORKING, "--old-app", WORKING]) == cli.SAME
+    output = capsys.readouterr().out
+    assert "Fields that change by themselves: body.created_at, body.id" in output
+    assert "10 requests replayed, 0 changed, 10 the same" in output
 
 
-def test_timestamps_show_up_unless_ignored(recording, capsys):
+def test_random_values_show_up_if_the_old_version_is_not_given(recording, capsys):
     assert cli.main(["replay", recording, "--app", WORKING]) == cli.CHANGED
     assert "body.created_at" in capsys.readouterr().out
 
 
-def test_changed_version_shows_the_fix_and_the_hidden_break(recording, capsys):
-    assert cli.main(["replay", recording, "--app", CHANGED, "--ignore", "created_at"]) == cli.CHANGED
+def test_bad_fix_fails_because_of_the_coupon(recording, capsys):
+    assert cli.main(["replay", recording, "--app", BAD_FIX, "--old-app", WORKING, "--bug", BUG]) == cli.CHANGED
     output = capsys.readouterr().out
-    assert "CHANGED  GET /menu?search=Dosa" in output       # the bug that was meant to be fixed
-    assert "body.discount_percent: 10 -> 0" in output       # the coupon that quietly broke
+    assert "\nFIXED  GET /menu?search=Dosa" in "\n" + output
+    assert output.count("BROKEN") == 2
+    assert "body.discount_percent: 10 -> 0" in output
     assert "body.total: 108.0 -> 120.0" in output
-    assert "10 requests replayed, 3 changed, 7 the same" in output
+    assert "FAIL" in output
+
+
+def test_good_fix_passes(recording, capsys):
+    assert cli.main(["replay", recording, "--app", GOOD_FIX, "--old-app", WORKING, "--bug", BUG]) == cli.SAME
+    output = capsys.readouterr().out
+    assert "BROKEN" not in output and "PASS" in output
+
+
+def test_no_fix_at_all_fails(recording, capsys):
+    assert cli.main(["replay", recording, "--app", WORKING, "--old-app", WORKING, "--bug", BUG]) == cli.CHANGED
+    assert "NOT FIXED  GET /menu?search=Dosa" in capsys.readouterr().out
+
+
+def test_fix_that_is_right_but_slow_fails(recording, tmp_path, capsys):
+    script = tmp_path / "slow.py"
+    script.write_text(
+        f"import sys, time\nsys.path.insert(0, r'{ROOT / 'sample_api_good_fix'}')\n"
+        "from app import create_app\nfrom flask import request\napp = create_app()\n"
+        "app.before_request(lambda: time.sleep(0.6) if request.args.get('search') else None)\n"
+        "app.run(port=int(sys.argv[1]))\n")
+    slow = start_command(script)
+    assert cli.main(["replay", recording, "--app", slow, "--old-app", WORKING, "--bug", BUG]) == cli.CHANGED
+    output = capsys.readouterr().out
+    assert "NOT FIXED  GET /menu?search=Dosa\n  time: " in output
+    assert output.count("BROKEN") == 2  # the other two searches
 
 
 def test_api_that_dies_during_replay_is_reported_as_changed(recording, tmp_path, capsys):

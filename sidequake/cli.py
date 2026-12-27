@@ -1,14 +1,18 @@
 """The command line: `sidequake record` and `sidequake replay`."""
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
 
 from sidequake.app_runner import running_app
+from sidequake.bug import check_answer, load_bug
+from sidequake.compare import find_slow
 from sidequake.errors import SidequakeError
-from sidequake.exchange import load_recording, send
-from sidequake.recorder import load_traffic, running_recorder
+from sidequake.exchange import load_recording
+from sidequake.noise import learn_noise
+from sidequake.recorder import load_traffic, running_recorder, send_traffic
 from sidequake.replayer import replay
 
 # Exit codes, so that a script or GitHub can tell what happened.
@@ -27,8 +31,7 @@ def record_command(args):
             with running_recorder(api_url, file, args.port) as recorder:
                 address = f"http://127.0.0.1:{recorder.server_port}"
                 if traffic:
-                    for request in traffic:
-                        send(address, request)
+                    send_traffic(traffic, address)
                 else:
                     print(f"Recording. Send requests to {address} and press Ctrl+C to stop.", flush=True)
                     try:
@@ -46,22 +49,61 @@ def record_command(args):
     return SAME
 
 
+def run_replay(command, exchanges, ignore, noise=None):
+    """Start one version of the API, replay everything on it, and stop it."""
+    with running_app(command) as api_url:
+        return replay(exchanges, api_url, ignore, noise)
+
+
 def replay_command(args):
     exchanges = load_recording(args.recording)
-    with running_app(args.app) as api_url:
-        results = replay(exchanges, api_url, args.ignore)
+    right_answers = load_bug(args.bug, exchanges) if args.bug else {}
 
-    changed = [result for result in results if result["differences"]]
-    for result in changed:
-        request = result["request"]
-        print(f"CHANGED  {request['method']} {request['path']}")
-        if request["body"]:
-            print(f"  sent: {shorten(request['body'])}")
-        for where, old, new in result["differences"]:
-            print(f"  {where}: {shorten(old)} -> {shorten(new)}")
-        print()
-    print(f"{len(results)} requests replayed, {len(changed)} changed, {len(results) - len(changed)} the same")
-    return CHANGED if changed else SAME
+    old_runs = []
+    if args.old_app:
+        # Twice, because a value can stay the same once by luck.
+        old_runs = [run_replay(args.old_app, exchanges, args.ignore) for _ in range(2)]
+        noise = learn_noise(old_runs)
+    else:
+        noise = [{} for _ in exchanges]
+
+    results = run_replay(args.app, exchanges, args.ignore, noise)
+    slow = find_slow(exchanges, old_runs, results)
+    if slow:
+        # One slow answer can be bad luck, so start again and keep only those that are slow twice.
+        again = find_slow(exchanges, old_runs, run_replay(args.app, exchanges, args.ignore, noise))
+        for number in slow.keys() & again.keys():
+            results[number]["differences"].append(slow[number])
+
+    failed = False
+    for number, result in enumerate(results):
+        if number in right_answers and result["new"] is not None:
+            wrong = check_answer(right_answers[number], result["new"])
+            wrong += [d for d in result["differences"] if d[0] == "time"]
+            print_result("NOT FIXED" if wrong else "FIXED", result["request"], wrong, "should be {}, but is {}")
+            failed = failed or bool(wrong)
+        elif result["differences"]:
+            label = "BROKEN" if args.bug else "CHANGED"
+            print_result(label, result["request"], result["differences"], "{} -> {}")
+            failed = True
+
+    if args.old_app:
+        fields = sorted({re.sub(r"\[\d+\]", "[]", where) for request in noise for where in request})
+        print(f"Fields that change by themselves: {', '.join(fields) or 'none'}")
+    changed = sum(bool(result["differences"]) for result in results)
+    print(f"{len(results)} requests replayed, {changed} changed, {len(results) - changed} the same")
+    if args.bug:
+        print("FAIL: do not merge this yet" if failed else "PASS: the bug is fixed and no other recorded answer changed")
+    return CHANGED if failed else SAME
+
+
+def print_result(label, request, differences, template):
+    print(f"{label}  {request['method']} {request['path']}")
+    if request["body"]:
+        print(f"  sent: {shorten(request['body'])}")
+    for where, old, new in differences:
+        print(f"  {where}: {template.format(shorten(old), shorten(new))}")
+    print()
 
 
 def shorten(value, limit=120):
@@ -84,6 +126,9 @@ def build_parser():
     replay_ = commands.add_parser("replay", help="send saved requests to a changed version and compare")
     replay_.add_argument("recording", help="file made by `sidequake record`")
     replay_.add_argument("--app", required=True, help=app_help)
+    replay_.add_argument("--old-app", help="command that starts the version you recorded; it is replayed "
+                                           "too, to learn which fields change by themselves")
+    replay_.add_argument("--bug", help="JSON file with the answers the fix is supposed to change")
     replay_.add_argument("--ignore", action="append", default=[], metavar="FIELD",
                          help="JSON field to skip, such as created_at; can be used many times")
     replay_.set_defaults(run=replay_command)

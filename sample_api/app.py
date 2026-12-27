@@ -4,6 +4,7 @@ It has one planted bug: GET /menu?search=Dosa finds nothing, because the names i
 small letters and the search text is not converted.
 """
 import sys
+import uuid
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request
@@ -44,7 +45,7 @@ def create_app():
 
         discount = COUPONS.get(clean(data.get("coupon")), 0)
         order = {
-            "id": len(orders) + 1,
+            "id": str(uuid.uuid4()),
             "item": item["name"],
             "quantity": quantity,
             "discount_percent": discount,
@@ -54,7 +55,7 @@ def create_app():
         orders[order["id"]] = order
         return jsonify(order), 201
 
-    @app.get("/orders/<int:order_id>")
+    @app.get("/orders/<order_id>")
     def get_order(order_id):
         if order_id not in orders:
             return jsonify(error="no such order"), 404

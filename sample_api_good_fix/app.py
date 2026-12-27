@@ -1,9 +1,10 @@
 """Sample API: a small college canteen.
 
-This is the "fixed" copy. The only code change is in clean(), which now also converts to small
-letters. The search bug is gone, but coupon codes go through clean() too, so SAVE10 stops working.
+This copy has a careful fix. Only the menu search converts to small letters, so coupon codes,
+which also use clean(), work as before.
 """
 import sys
+import uuid
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request
@@ -19,7 +20,7 @@ COUPONS = {"SAVE10": 10, "FRESHER20": 20}  # code -> percent off
 
 def clean(text):
     """Tidy text typed by a user. Used for both the menu search and coupon codes."""
-    return (text or "").strip().lower()
+    return (text or "").strip()
 
 
 def create_app():
@@ -29,7 +30,7 @@ def create_app():
 
     @app.get("/menu")
     def menu():
-        wanted = clean(request.args.get("search"))
+        wanted = clean(request.args.get("search")).lower()
         return jsonify([item for item in MENU if wanted in item["name"]])
 
     @app.post("/orders")
@@ -44,7 +45,7 @@ def create_app():
 
         discount = COUPONS.get(clean(data.get("coupon")), 0)
         order = {
-            "id": len(orders) + 1,
+            "id": str(uuid.uuid4()),
             "item": item["name"],
             "quantity": quantity,
             "discount_percent": discount,
@@ -54,7 +55,7 @@ def create_app():
         orders[order["id"]] = order
         return jsonify(order), 201
 
-    @app.get("/orders/<int:order_id>")
+    @app.get("/orders/<order_id>")
     def get_order(order_id):
         if order_id not in orders:
             return jsonify(error="no such order"), 404
