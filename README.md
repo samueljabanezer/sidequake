@@ -110,7 +110,7 @@ The bug file comes from the pull request, so a reviewer should read it.
   benchmark this was the most common problem.
 - The API must start with the same data each time.
 - Short number IDs, below 1000, are not swapped, because they could be a price or a quantity.
-- Response headers are recorded but not compared.
+- Of the response headers, only the content type is compared.
 
 ## Tests
 

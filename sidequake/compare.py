@@ -11,11 +11,21 @@ SLOW_TIMES = 3
 SLOW_EXTRA_MS = 200
 
 
+def content_type(response):
+    """Return the Content-Type of an answer, or None if it has none."""
+    for name,value in response.get("headers", []):
+        if name.lower() == "content-type":
+            return value
+    return None
+
+
 def compare_responses(old, new, ignore=()):
     """Return a list of (where, old value, new value). An empty list means nothing changed."""
     differences = []
     if old["status"] != new["status"]:
         differences.append(("status", old["status"], new["status"]))
+    if content_type(old) and content_type(old) != content_type(new):
+        differences.append(("content-type",content_type(old),content_type(new)))
     if old["body"] != new["body"]:
         try:
             old_json = json.loads(unpack_body(old["body"]))
